@@ -1,41 +1,40 @@
-The MPCVault API is structured around gRPC - a robust, open-source universal RPC framework pioneered by Google. With gRPC, a client application has the capability to call server application methods on a different machine, as if it were a local object. This facilitates a simpler process to build distributed applications and services. 
+The MPCVault API is built upon gRPC, a powerful, open-source RPC framework developed by Google that enables easier construction of distributed applications and services. With gRPC, a client application can interact with methods on server applications on a different machine as though it were a local object. This framework allows developers to bypass the need to manually build new classes and objects for encoding and decoding requests and their data fields, simplifying and hastening development.
 
-The advantage of this framework is its ability to simplify and expedite development. Developers are no longer required to manually create new classes and objects for encoding and decoding requests, as well as their data fields.
+# API Types
 
+MPCVault provides two API services – the Platform API and the Wallet API. 
+
+The Platform API's keys don't store any cryptographic materials. While they can be used to build custom transactions, these still need to be signed with your phone.
+
+The Wallet API, on the other hand, enables wallet provisioning and transaction signing without the need for a mobile device. This feature is currently in beta. If you're interested in joining, please contact us at info [at] mpcvault.com.
 
 # Authentication
 
-The MPCVault API uses API keys to authenticate requests. You can view and manage your API keys in the Dashboard. API requests without authentication will fail.
+The MPCVault API uses gRPC-powered authentication. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
 
 > **🚧 Caution!**
-> Your API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.
+> API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
 
+## TLS and Server Certificate Pinning
 
-## TLS and server certificate pinning
+All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
-All API requests must be made with 
+## IP Restrictions
 
-- gRPC transport credentials enabled and 
-- at TLS >= 1.2
+To ensure all requests originate from your server, set up an allowed IP origins list. Any requests with valid credentials attempted from outside this list will trigger an alert.
 
-## IP restrictions
+# Idempotent Requests
 
-To ensure that requests are always made from your server, you can set up allowed IP origins. Requests attempted with valid credentials but from outside the allowed IP list will trigger an alert in our system.
+The API supports idempotency, permitting safe retrying of requests without causing duplicate operations. This is especially useful during network disruptions. For instance, if a network error occurs while creating a transfer, retrying the request with the same idempotency key ensures only one transfer is created.
 
-# Idempotent requests
+Submit an additional `idempotency-key` in the request header for idempotent requests. MPCVault's idempotency records the resulting status code and body of the first request made with a given idempotency key, irrespective of its success. Subsequent requests with identical keys yield identical results, inclusive of the 500 errors.
 
-The API supports idempotency for safely retrying requests without accidentally performing the same operation twice. This is useful when an API call is disrupted in transit and you do not receive a response. For example, if a request to create a transfer does not respond due to a network connection error, you can retry the request with the same idempotency key to guarantee that no more than one transfer is created.
+An idempotency key is a client-generated unique value recognized by the server for identifying repeat requests. Clients decide on key creation, but we recommend V4 UUIDs or other random strings with substantial entropy to deter collisions. These keys may contain up to 255 characters.
 
-To perform an idempotent request, provide an additional `idempotency-key` element to the request header.
+Keys at least 24 hours old may be automatically removed from the system, and a new request is created for reused keys once the original is pruned.
 
-MPCVault's idempotency works by saving the resulting status code and body of the first request made for any given idempotency key, regardless of whether it succeeded or failed. Subsequent requests with the same key return the same result, including 500 errors.
+The idempotency layer compares incoming parameters to that of the original request and denies them unless identical, preventing misuse.
 
-An idempotency key is a unique value generated by the client which the server uses to recognize subsequent retries of the same request. How you create unique keys is up to you, but we suggest using V4 UUIDs, or another random string with enough entropy to avoid collisions. Idempotency keys can be up to 255 characters long.
+Results are only stored if an API endpoint initiated execution. In cases where incoming parameters fail validation, or concurrent execution results in a conflict, no idempotency result is stored.
 
-Keys are eligible to be removed from the system automatically after they're at least 24 hours old, and a new request is generated if a key is reused after the original has been pruned. 
-
-The idempotency layer compares incoming parameters to those of the original request and errors unless they're the same to prevent accidental misuse.
-
-Results are only saved if an API endpoint started executing. If incoming parameters failed validation, or the request conflicted with another that was executing concurrently, no idempotent result is saved because no API endpoint began execution.
-
-Methods supporting idempotent execution will be clearly labeled. Not all methods need idempotent protection because requests like querying the details of keys do not result in any state change.
+Methods featuring idempotent execution will be properly labeled. Not every method requires idempotent protection, as requests like key detail queries result in no state change.
