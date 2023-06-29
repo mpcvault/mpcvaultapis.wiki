@@ -1,0 +1,3 @@
+The MPCVault API is structured around gRPC - a robust, open-source universal RPC framework pioneered by Google. With gRPC, a client application has the capability to call server application methods on a different machine, as if it were a local object. This facilitates a simpler process to build distributed applications and services. 
+
+The advantage of this framework is its ability to simplify and expedite development. Developers are no longer required to manually create new classes and objects for encoding and decoding requests, as well as their data fields.
