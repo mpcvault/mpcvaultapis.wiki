@@ -8,6 +8,10 @@ MPCVault provides two API services – the **Platform API** and the **Wallet API
 
 * The Wallet API, on the other hand, enables wallet provisioning and transaction signing without the need for a mobile device. This feature is currently in beta. If you're interested in joining, please contact us at info [at] mpcvault.com.
 
+# API Endpoint
+
+The gRPC endpoint is `api.mpcvault.com:443`
+
 # Authentication
 
 The MPCVault API uses gRPC Header authentication. Please attach `X-Mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
