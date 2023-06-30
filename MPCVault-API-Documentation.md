@@ -2,26 +2,24 @@ The MPCVault API is built upon gRPC, a powerful, open-source RPC framework devel
 
 # API Types
 
-MPCVault provides two API services – the Platform API and the Wallet API. 
+MPCVault provides two API services – the **Platform API** and the **Wallet API**. 
 
-The Platform API's keys don't store any cryptographic materials. While they can be used to build custom transactions, these still need to be signed with your phone.
+* The Platform API's keys don't store any cryptographic materials. While they can be used to build custom transactions, these still need to be signed with your phone.
 
-The Wallet API, on the other hand, enables wallet provisioning and transaction signing without the need for a mobile device. This feature is currently in beta. If you're interested in joining, please contact us at info [at] mpcvault.com.
+* The Wallet API, on the other hand, enables wallet provisioning and transaction signing without the need for a mobile device. This feature is currently in beta. If you're interested in joining, please contact us at info [at] mpcvault.com.
 
 # Authentication
 
-The MPCVault API uses gRPC-powered authentication. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
+The MPCVault API uses gRPC Header authentication. Please attach `X-Mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
 
 > **🚧 Caution!**
 > API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
 
-Attach `X-Mtoken: {Your API Token}` header to all your gRPC request.
-
-## TLS
+### TLS
 
 All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
-## IP Restrictions
+### IP Restrictions
 
 To ensure all requests originate from your server, set up an allowed IP origins list. Any requests with valid credentials attempted from outside this list will trigger an alert.
 
