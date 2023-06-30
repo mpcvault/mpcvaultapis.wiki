@@ -15,15 +15,21 @@ The MPCVault API uses gRPC Header authentication. Please attach `X-Mtoken: {Your
 > **🚧 Caution!**
 > API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
 
-### TLS
+## TLS
 
 All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
-### IP Restrictions
+## IP Restrictions
 
 To ensure all requests originate from your server, set up an allowed IP origins list. Any requests with valid credentials attempted from outside this list will trigger an alert.
 
-# Idempotent Requests
+# API methods and documentation
+
+The methods within the gRPC API are straightforward and easy to understand. For additional details, kindly refer to the interface definition files present in this repository. Upon compiling the Protobuf files into your respective language bindings, the comments found within the Protobuf will also be visible as comments for the gRPC functions.
+
+# Idempotent Requests 
+
+This feature is only available for Wallet APIs.
 
 The API supports idempotency, permitting safe retrying of requests without causing duplicate operations. This is especially useful during network disruptions. For instance, if a network error occurs while creating a transfer, retrying the request with the same idempotency key ensures only one transfer is created.
 
