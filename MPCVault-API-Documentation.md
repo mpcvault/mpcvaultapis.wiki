@@ -12,10 +12,40 @@ MPCVault provides two API services – the **Platform API** and the **Wallet API
 
 The gRPC endpoint is `api.mpcvault.com:443`
 
-For example, you should establish the connection like this:
+For example, you should establish the connection like this in Python:
 ```
 channel = grpc.secure_channel('api.mpcvault.com:443', grpc.ssl_channel_credentials())
 ```
+
+Here's an example in GoLang:
+```go
+package main
+
+import (
+	"log"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
+)
+
+func main() {
+	creds, err := credentials.NewClientTLSFromCert(nil, "")
+	if err != nil {
+		log.Fatalf("Failed to create TLS credentials: %v", err)
+	}
+
+	conn, err := grpc.Dial("api.mpcvault.com:443", grpc.WithTransportCredentials(creds))
+	if err != nil {
+		log.Fatalf("Failed to connect to server: %v", err)
+	}
+	defer conn.Close()
+
+	// Use the "conn" variable for further grpc calls
+}
+```
+
+In this case, `credentials.NewClientTLSFromCert(nil, "")` will use the system's root certificate pool to create the TLS credentials.
+
 
 # Authentication
 
