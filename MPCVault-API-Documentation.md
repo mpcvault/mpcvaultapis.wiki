@@ -64,6 +64,8 @@ In this case, `credentials.NewClientTLSFromCert(nil, "")` will use the system's 
 
 To ensure all requests originate from your server, set up an allowed IP origins list. Any requests with valid credentials attempted from outside this list will trigger an alert.
 
+Please use CIDR notation when specifying allowed ip blocks for both IPv4 and IPv6 when configuring your API user. You can find out more about it [here](https://www.ipaddressguide.com/cidr).
+
 # API methods and documentation
 
 The methods within the gRPC API are straightforward and easy to understand. For additional details, kindly refer to the interface definition files present in this repository. Upon compiling the Protobuf files into your respective language bindings, the comments found within the Protobuf will also be visible as comments for the gRPC functions.
