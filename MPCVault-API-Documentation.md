@@ -12,7 +12,21 @@ MPCVault provides two API services – the **Platform API** and the **Wallet API
 
 The gRPC endpoint is `api.mpcvault.com:443`
 
-For example, you should establish the connection like this in Python:
+# Authentication
+
+The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
+
+> **🚧 Caution!**
+> API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
+
+## TLS
+
+All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
+
+> **🚧 Caution!**
+> Your request will fail if you don't use a secure connection.
+
+For example, you should establish a secure connection like this in Python:
 ```python
 channel = grpc.secure_channel('api.mpcvault.com:443', grpc.ssl_channel_credentials())
 ```
@@ -45,18 +59,6 @@ func main() {
 ```
 
 In this case, `credentials.NewClientTLSFromCert(nil, "")` will use the system's root certificate pool to create the TLS credentials.
-
-
-# Authentication
-
-The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
-
-> **🚧 Caution!**
-> API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
-
-## TLS
-
-All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
 ## IP Restrictions
 
