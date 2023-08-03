@@ -14,7 +14,7 @@ The gRPC endpoint is `api.mpcvault.com:443`
 
 # Authentication
 
-The MPCVault API uses gRPC Header authentication. Please attach `X-Mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
+The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
 
 > **🚧 Caution!**
 > API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
