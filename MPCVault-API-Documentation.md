@@ -19,7 +19,7 @@ The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your
 > **🚧 Caution!**
 > API keys have extensive privileges, so keep them secure. Avoid sharing your keys in publicly accessible areas like GitHub, client-side code, etc.
 
-## TLS
+## TLS Enforcement
 
 All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
