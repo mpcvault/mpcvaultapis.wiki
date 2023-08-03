@@ -12,6 +12,11 @@ MPCVault provides two API services – the **Platform API** and the **Wallet API
 
 The gRPC endpoint is `api.mpcvault.com:443`
 
+For example, you should establish the connection like this:
+```
+channel = grpc.secure_channel('api.mpcvault.com:443', grpc.ssl_channel_credentials())
+```
+
 # Authentication
 
 The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your API Token}` header to all your gRPC request. API keys can be viewed and managed in the Dashboard. Unauthenticated API requests will fail.
