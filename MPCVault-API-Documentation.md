@@ -27,7 +27,7 @@ The MPCVault API uses gRPC Header authentication. Please attach `x-mtoken: {Your
 All API requests must be made with both gRPC transport credentials enabled and TLS >= 1.2.
 
 > **🚧 Caution!**
-> Your request will fail if you don't use a secure connection.
+> Your request WILL FAIL if you don't use a secure connection.
 
 For example, you should establish a secure connection like this in Python:
 ```python
