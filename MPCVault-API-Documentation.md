@@ -1,5 +1,8 @@
 The MPCVault API is built upon gRPC, a powerful, open-source RPC framework developed by Google that enables easier construction of distributed applications and services. With gRPC, a client application can interact with methods on server applications on a different machine as though it were a local object. This framework allows developers to bypass the need to manually build new classes and objects for encoding and decoding requests and their data fields, simplifying development.
 
+# Examples
+You can find examples of working API implementation for different languages [here](https://github.com/mpcvault/mpcvaultapis/tree/main/examples).
+
 # API Types
 
 MPCVault provides two API services – the **Platform API** and the **Wallet API**. 
