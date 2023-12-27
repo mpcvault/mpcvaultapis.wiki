@@ -1,1 +1,1 @@
-Our API documentation has moved to [https://docs.mpcvault.com/](https://docs.mpcvault.com/)
+Our API documentation has been moved to [https://docs.mpcvault.com/](https://docs.mpcvault.com/)
